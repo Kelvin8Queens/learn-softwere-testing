@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Engineering & QA Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased dark:bg-slate-900 dark:text-slate-200 transition-colors duration-200">
+
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
+        <div class="flex h-16 items-center justify-between px-6 mx-auto max-w-7xl">
+            <div class="flex items-center gap-3">
+                <button id="menu-btn" class="p-2 rounded-lg md:hidden hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <span class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-blue-400 dark:to-indigo-400">
+                    <i class="fa-solid fa-shield-halved mr-2"></i>QA Engineer DocumentationHub
+                </span>
+            </div>
+            <button id="theme-btn" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i id="sun-icon" class="hidden fa-solid fa-sun text-amber-500"></i>
+                <i id="moon-icon" class="hidden fa-solid fa-moon text-indigo-500"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="mx-auto max-w-7xl px-6 flex relative">
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-30 w-64 transform -translate-x-full border-r border-slate-200 bg-white pt-20 px-6 transition-transform duration-200 ease-in-out md:sticky md:top-16 md:h-[calc(100vh-4rem)] md:translate-x-0 md:bg-transparent dark:border-slate-800 dark:bg-slate-900 md:dark:bg-transparent overflow-y-auto pb-8">
+            <nav class="space-y-1 py-4 text-sm font-medium">
+                <p class="px-3 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Module 1: Fundamentals</p>
+                <a href="#intro" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg text-blue-600 bg-blue-50 dark:text-blue-400 dark:bg-blue-900/30 font-semibold" onclick="activateLink(this)">1. Intro to Testing</a>
+                <a href="#v-vs-v" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">2. Verification vs Validation</a>
+                <a href="#timeline" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">3. Gate Controls (Start/Stop)</a>
+
+                <p class="px-3 pt-6 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Module 2: Lifecycles & Roles</p>
+                <a href="#sdlc" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">4. SDLC Engineering Phases</a>
+                <a href="#stlc" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">5. STLC Testing Framework</a>
+                <a href="#roles" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">6. Tester Responsibilities</a>
+
+                <p class="px-3 pt-6 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Module 3: Methodology Architecture</p>
+                <a href="#models" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">7. Comparative SDLC Models</a>
+                <a href="#manual-auto" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">8. Manual vs Automation</a>
+                <a href="#boxes" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">9. Box Domain Classifications</a>
+
+                <p class="px-3 pt-6 text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-2">Module 4: Execution Techniques</p>
+                <a href="#functional" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">10. Functional Testing Tiers</a>
+                <a href="#smoke-sanity" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">11. Smoke vs Sanity Protocols</a>
+                <a href="#blackbox-design" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">12. Test Case Design (BVA/ECP)</a>
+                <a href="#non-functional" class="sidebar-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onclick="activateLink(this)">13. Non-Functional Matrix</a>
+            </nav>
+        </aside>
+
+        <main class="flex-1 min-w-0 py-8 md:pl-8 max-w-3xl">
+            
+            <div class="mb-10 border-b border-slate-200 pb-6 dark:border-slate-800">
+                <h1 class="text-4xl font-extrabold tracking-tight mb-2">Software Quality Assurance Course Manual</h1>
+                <p class="text-lg text-slate-500 dark:text-slate-400">The authoritative educational text covering lifecycle architectures, structural test frameworks, and evaluation matrices.</p>
+            </div>
+
+            <section id="intro" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">1. Introduction to Software Testing</h2>
+                <p class="leading-relaxed">Software testing is the functional process of evaluating a software platform or product engineered from client requirements. Its core objective centers completely on validating whether the developed application aligns perfectly with structural business goals.</p>
+                
+                <div class="p-4 bg-blue-50/60 border-l-4 border-blue-500 rounded-r-xl dark:bg-blue-950/20 text-sm">
+                    <p class="font-bold text-blue-800 dark:text-blue-300"><i class="fa-solid fa-code-fork mr-2"></i>Classroom Example:</p>
+                    <p class="mt-1 text-slate-600 dark:text-slate-400">An enterprise constructs a standard e-commerce system like Flipkart. QA initiates operations to confirm that real-world buyers can search items, maintain carts, and complete purchase transactions smoothly. The core testing role here is validating the final functionality matches engineering blueprints.</p>
+                </div>
+
+                <h3 class="text-lg font-bold mt-6">Core Drivers Mandating Software Testing</h3>
+                <ul class="list-none pl-0 space-y-2.5 text-sm">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-bug text-rose-500 mt-1"></i><span>Isolating logic errors, coding typos, and computation flaws inside production source modules early.</span></li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-500 mt-1"></i><span>Confirming developed product features comply perfectly with target client expectations.</span></li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-chart-line text-indigo-500 mt-1"></i><span>Ensuring the finished deployment remains highly competitive within technical markets.</span></li>
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-users text-teal-500 mt-1"></i><span>Retaining current user demographics while building safe onboarding channels for new customers.</span></li>
+                </ul>
+
+                <div class="p-4 bg-rose-50 border-l-4 border-rose-500 rounded-r-xl dark:bg-rose-950/20 text-sm">
+                    <p class="font-bold text-rose-800 dark:text-rose-300"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Production Failure Risk Study:</p>
+                    <p class="mt-1 text-slate-600 dark:text-slate-400">If an engineering group signs off on an online marketplace without running testing protocols, deploying to active servers presents severe risk. A breaking error in the billing or checkout route would directly block incoming transactions, destroying customer trust and losing revenue instantly.</p>
+                </div>
+            </section>
+
+            <section id="v-vs-v" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">2. Verification vs. Validation Matrix</h2>
+                <p class="leading-relaxed">Isolating static architectural management loops from operational dynamic checks is a fundamental cornerstone of product evaluation.</p>
+
+                <div class="my-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-center">
+                    <div class="p-4 rounded-xl bg-blue-500 text-white shadow-sm">
+                        <div class="text-xs uppercase tracking-widest font-mono opacity-80">Phase: Continuous Engineering</div>
+                        <div class="text-xl font-black my-1">VERIFICATION</div>
+                        <div class="text-xs font-serif italic">"Are we building the product right?"</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-indigo-600 text-white shadow-sm">
+                        <div class="text-xs uppercase tracking-widest font-mono opacity-80">Phase: Post-Build Operations</div>
+                        <div class="text-xl font-black my-1">VALIDATION</div>
+                        <div class="text-xs font-serif italic">"Are we building the right product?"</div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto border border-slate-200 rounded-xl dark:border-slate-800 bg-white dark:bg-slate-900">
+                    <table class="w-full text-sm text-left border-collapse">
+                        <thead class="bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-300">
+                            <tr>
+                                <th class="p-4 border-b border-slate-200 dark:border-slate-700">Verification (Static Testing Framework)</th>
+                                <th class="p-4 border-b border-slate-200 dark:border-slate-700">Validation (Dynamic Testing Framework)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
+                            <tr>
+                                <td class="p-4 align-top">Confirms if sub-system units comply cleanly with design rules, engineering blueprints, and requirement items during development.</td>
+                                <td class="p-4 align-top">Evaluates operational software systems directly to ensure it matches consumer business tasks once code builds are completed.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 align-top">Executed via static source code checkups, formal project inspections, walkthrough reviews, and requirement auditing.</td>
+                                <td class="p-4 align-top">Executed by running binary files against custom parameters using Smoke, Sanity, Regression, System, and UAT sequences.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 align-top font-mono text-xs"><span class="text-red-500 font-bold">Rule:</span> Source code files are NOT compiled or executed under verification loops.</td>
+                                <td class="p-4 align-top font-mono text-xs"><span class="text-green-500 font-bold">Rule:</span> Complete executable system instances are loaded into memory and actively run.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs mt-2">
+                    <div class="p-4 bg-slate-100 dark:bg-slate-800/50 rounded-xl border-l-4 border-blue-500">
+                        <span class="font-bold text-slate-500 dark:text-slate-400 block mb-1">Static Showroom Check (Verification)</span>
+                        Auditing a vehicle's structural layout diagram and reviewing dashboard features inside a dealership showroom before operating the vehicle.
+                    </div>
+                    <div class="p-4 bg-slate-100 dark:bg-slate-800/50 rounded-xl border-l-4 border-indigo-500">
+                        <span class="font-bold text-slate-500 dark:text-slate-400 block mb-1">Dynamic Road Evaluation (Validation)</span>
+                        Igniting the motor engine, testing the brakes, and steering the vehicle on an open road test drive to confirm performance parameters.
+                    </div>
+                </div>
+            </section>
+
+            <section id="timeline" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">3. Project Quality Gate Controls</h2>
+                
+                <h3 class="text-lg font-bold mt-4">When to Initialize Testing Activities?</h3>
+                <p class="leading-relaxed">Modern engineering systems initialize verification routines right at the **Requirement Stage**. Early detection directly limits the expensive overhead tracking required to fix defects later in the lifecycle. The precise timing shifts based on the project model:</p>
+                <ul class="list-disc pl-6 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+                    <li><strong class="text-slate-800 dark:text-slate-200">Waterfall:</strong> Testing activities initiate as a discrete block immediately following development cycles.</li>
+                    <li><strong class="text-slate-800 dark:text-slate-200">Agile:</strong> Testers activate testing loops within each iteration sprint by reviewing business story blueprints and mapping test scripts early.</li>
+                </ul>
+
+                <h3 class="text-lg font-bold pt-4">When to Declare Test Cycle Completion?</h3>
+                <p class="leading-relaxed">Since complex systems feature near-infinite state paths, declaring software to be "100% defect-free" is impossible. Management uses objective **Exit Gates** to halt testing cycles safely:</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium mt-2">
+                    <div class="p-3 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center gap-3 bg-white dark:bg-slate-900 shadow-sm">
+                        <div class="h-8 w-8 rounded-lg bg-blue-100 text-blue-600 dark:bg-blue-950/40 dark:text-blue-400 flex items-center justify-center font-bold">1</div>
+                        <span>Reaching project tracking deadline timelines.</span>
+                    </div>
+                    <div class="p-3 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center gap-3 bg-white dark:bg-slate-900 shadow-sm">
+                        <div class="h-8 w-8 rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400 flex items-center justify-center font-bold">2</div>
+                        <span>Completing 100% execution of defined test cases.</span>
+                    </div>
+                    <div class="p-3 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center gap-3 bg-white dark:bg-slate-900 shadow-sm">
+                        <div class="h-8 w-8 rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400 flex items-center justify-center font-bold">3</div>
+                        <span>Achieving target statement and function coverage.</span>
+                    </div>
+                    <div class="p-3 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center gap-3 bg-white dark:bg-slate-900 shadow-sm">
+                        <div class="h-8 w-8 rounded-lg bg-rose-100 text-rose-600 dark:bg-rose-950/40 dark:text-rose-400 flex items-center justify-center font-bold">4</div>
+                        <span>Ensuring remaining minor issues drop below safety limits.</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sdlc" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">4. Software Development Life Cycle (SDLC)</h2>
+                <p class="leading-relaxed">SDLC is an engineering framework used to design, build, and deploy premium software solutions. It dictates systematic phases to ensure technical teams organize project tasks reliably.</p>
+                
+                <div class="my-8 overflow-x-auto p-4 bg-slate-100 dark:bg-slate-800/40 rounded-xl shadow-inner">
+                    <div class="flex items-center justify-between min-w-[700px] text-xs font-bold font-mono text-center">
+                        <div class="p-3 bg-blue-600 text-white rounded-lg w-24 shadow-sm">1. Requirements</div>
+                        <div class="text-slate-400"><i class="fa-solid fa-arrow-right-long text-base"></i></div>
+                        <div class="p-3 bg-indigo-600 text-white rounded-lg w-24 shadow-sm">2. Design</div>
+                        <div class="text-slate-400"><i class="fa-solid fa-arrow-right-long text-base"></i></div>
+                        <div class="p-3 bg-purple-600 text-white rounded-lg w-24 shadow-sm">3. Coding</div>
+                        <div class="text-slate-400"><i class="fa-solid fa-arrow-right-long text-base"></i></div>
+                        <div class="p-3 bg-pink-600 text-white rounded-lg w-24 shadow-sm">4. Testing</div>
+                        <div class="text-slate-400"><i class="fa-solid fa-arrow-right-long text-base"></i></div>
+                        <div class="p-3 bg-emerald-600 text-white rounded-lg w-24 shadow-sm">5. Deploy</div>
+                    </div>
+                </div>
+
+                <div class="space-y-6 text-sm">
+                    <div class="relative pl-6 border-l-2 border-blue-500/30">
+                        <span class="absolute -left-[6px] top-1 h-3 w-3 rounded-full bg-blue-500"></span>
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white">Phase 1: Requirements Gathering</h4>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Analyzing required features grouped cleanly into Modules (Cart, Checkout), Components (Ratings, Comments), and Target Operating Systems (Web, Mobile). Business Analysts or Project Managers assemble these parameters inside a definitive Business Requirement Document (BRD) or Software Requirement Specification (SRS) for client sign-off.</p>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-indigo-500/30">
+                        <span class="absolute -left-[6px] top-1 h-3 w-3 rounded-full bg-indigo-500"></span>
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white">Phase 2: Architectural System Design</h4>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Software architects convert SRS parameters into system architecture blueprints. UX designers build interface **wireframes** (mockup blueprint layouts using platforms like InVision) to map screen transition states before development starts.</p>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-purple-500/30">
+                        <span class="absolute -left-[6px] top-1 h-3 w-3 rounded-full bg-purple-500"></span>
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white">Phase 3: Code Implementation</h4>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Software developers translate structural designs into production source files. Frontend programmers write Graphical User Interfaces (GUI), while backend groups write APIs, logical controllers, and operational database storage patterns.</p>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-pink-500/30">
+                        <span class="absolute -left-[6px] top-1 h-3 w-3 rounded-full bg-pink-500"></span>
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white">Phase 4: QA Functional Verification</h4>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Once source updates merge, instances are deployed to a dedicated staging environment. Testers track issues, raise defect files, assign tickets to developers via issue trackers (like Jira or Bugzilla), and confirm applied fixes.</p>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-emerald-500/30">
+                        <span class="absolute -left-[6px] top-1 h-3 w-3 rounded-full bg-emerald-500"></span>
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white">Phase 5: Production Deployment</h4>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Stable, verified builds move onto live public production systems for consumer access. Any remaining low-risk issues are documented to be patched in upcoming updates.</p>
+                    </div>
+
+                    <div class="relative pl-6 border-l-2 border-teal-500/30">
+                        <span class="absolute -left-[6px] top-1 h-3 w-3 rounded-full bg-teal-500"></span>
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white">Phase 6: Long-Term Maintenance</h4>
+                        <p class="text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">This stage lasts for the entire active lifecycle of the software application. Engineering resources manage real-world production feedback, fixing critical security threats immediately or bundling general UI updates into regular maintenance patches.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stlc" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">5. Software Testing Life Cycle (STLC)</h2>
+                <p class="leading-relaxed">STLC defines structured testing gates. Each stage enforces strict criteria control points to guide verification workflows seamlessly:</p>
+
+                <div class="my-6 p-4 bg-slate-900 border border-slate-800 rounded-xl font-mono text-xs text-slate-300 shadow-md">
+                    <p class="text-blue-400 mb-2 font-bold">// STLC SEQUENCE FLOW</p>
+                    <div class="space-y-1 pl-4 border-l border-slate-700">
+                        <p><i class="fa-solid fa-angles-right text-blue-500 mr-1"></i> Analysis <span class="text-slate-500">➔</span> Plan <span class="text-slate-500">➔</span> Case Development</p>
+                        <p><i class="fa-solid fa-angles-right text-blue-500 mr-1"></i> Environment Setup <span class="text-slate-500">➔</span> Execution <span class="text-slate-500">➔</span> Closure</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 rounded-xl">
+                        <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-3"><i class="fa-solid fa-magnifying-glass text-blue-500"></i>1. Requirement Analysis</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">QA resources audit specification documents (BRD/SRS) to define testing scope. Testers draft questions for BAs and assess automation project feasibility.</p>
+                    </div>
+
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 rounded-xl">
+                        <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-3"><i class="fa-solid fa-compass text-indigo-500"></i>2. Test Planning</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Managers establish formal Test Strategy plans, calculate resource budgets, and assign individual validation roles across modules.</p>
+                    </div>
+
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 rounded-xl">
+                        <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-3"><i class="fa-solid fa-pen-to-square text-purple-500"></i>3. Test Case Development</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Teams generate granular test cases, organize validation datasets, write automation scripts, and build the **Requirement Traceability Matrix (RTM)**.</p>
+                    </div>
+
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 rounded-xl">
+                        <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-3"><i class="fa-solid fa-server text-amber-500"></i>4. Environment Setup</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Configuring target hardware and software setups to mirror production environments. Smoke testing runs here to verify system infrastructure stability before core testing begins.</p>
+                    </div>
+
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 rounded-xl">
+                        <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-3"><i class="fa-solid fa-circle-play text-rose-500"></i>5. Test Execution</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Testers execute defined validation steps, log code bugs inside issue trackers, and verify fixed components after development patches are applied.</p>
+                    </div>
+
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40 rounded-xl">
+                        <h4 class="font-bold text-slate-900 dark:text-white flex items-center gap-3"><i class="fa-solid fa-box-archive text-emerald-500"></i>6. Test Cycle Closure</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Evaluating final test completion parameters against business deadlines, analyzing defect metrics, and archiving learned documentation data.</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 border border-slate-200 dark:border-slate-800 rounded-xl p-5 bg-white dark:bg-slate-900 space-y-3">
+                    <h3 class="text-lg font-bold flex items-center gap-2"><i class="fa-solid fa-table text-indigo-500"></i> Requirement Traceability Matrix (RTM)</h3>
+                    <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">The RTM is a tracking grid that links individual customer requirements directly to their written test cases. It guarantees **100% test coverage** and confirms no functional features are missed during validation cycles.</p>
+                    
+                    <div class="overflow-x-auto border border-slate-100 rounded-lg dark:border-slate-800">
+                        <table class="w-full text-xs font-mono text-left bg-slate-50 dark:bg-slate-950">
+                            <thead class="bg-slate-200 dark:bg-slate-800 font-bold text-slate-700 dark:text-slate-300">
+                                <tr>
+                                    <th class="p-3">Req ID</th>
+                                    <th class="p-3">Requirement Description</th>
+                                    <th class="p-3">Associated Test Case ID</th>
+                                    <th class="p-3">Execution Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                                <tr>
+                                    <td class="p-3">REQ_001</td>
+                                    <td class="p-3">User Authentication via OTP</td>
+                                    <td class="p-3">TC_AUTH_01, TC_AUTH_02</td>
+                                    <td class="p-3 text-green-500 font-bold">PASS</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3">REQ_002</td>
+                                    <td class="p-3">Shopping Cart Checkout Pipeline</td>
+                                    <td class="p-3">TC_CART_14, TC_CART_15</td>
+                                    <td class="p-3 text-blue-500 font-bold">VERIFIED</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="roles" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">6. Roles and Responsibilities of a QA Tester</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1.5 bg-white dark:bg-slate-900 shadow-sm">
+                        <div class="font-bold flex items-center gap-2"><i class="fa-solid fa-book text-blue-500"></i> Requirement Auditing</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Analyzing specification blueprints (BRD, FRD, SRS) thoroughly before writing any operational test scenarios.</p>
+                    </div>
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1.5 bg-white dark:bg-slate-900 shadow-sm">
+                        <div class="font-bold flex items-center gap-2"><i class="fa-solid fa-pen-clip text-purple-500"></i> Script Engineering</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Designing explicit validation paths, outlining custom datasets, and defining expected outcomes across user registration pipelines.</p>
+                    </div>
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1.5 bg-white dark:bg-slate-900 shadow-sm">
+                        <div class="font-bold flex items-center gap-2"><i class="fa-solid fa-share-nodes text-emerald-500"></i> Modular Execution</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Running test modules systematically. Operations are divided: for example, Engineer A runs authentication while Engineer B verifies billing pipelines.</p>
+                    </div>
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1.5 bg-white dark:bg-slate-900 shadow-sm">
+                        <div class="font-bold flex items-center gap-2"><i class="fa-solid fa-bug text-rose-500"></i> Defect Documentation</div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Logging clear bug reports detailing reproduction steps. Re-testing fixed components and tracking status via Pass, Fail, or Pending flags.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="models" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">7. Comparative Analysis of SDLC Models</h2>
+                <p class="leading-relaxed">Engineering groups choose specific architectural models depending on system scale, project rules, and requirement stability:</p>
+
+                <div class="space-y-4">
+                    <div class="p-5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 shadow-sm">
+                        <h4 class="font-bold text-base text-blue-500 flex items-center gap-2"><i class="fa-solid fa-arrow-down-long"></i> 1. The Waterfall Model</h4>
+                        <p class="text-sm mt-1.5 text-slate-600 dark:text-slate-400 leading-relaxed">A basic model relying on linear, non-overlapping sequential engineering phases. Outcomes from one phase shift directly as inputs for the next stage. It avoids process overlap but lacks flexibility for late-stage design changes. Best tailored for small projects with fixed requirements.</p>
+                    </div>
+
+                    <div class="p-5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 shadow-sm space-y-4">
+                        <h4 class="font-bold text-base text-indigo-500 flex items-center gap-2"><i class="fa-solid fa-bezier-curve"></i> 2. The V-Model (Verification & Validation)</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">An extension of linear engineering that maps explicit verification activities to every development stage, isolating errors early.</p>
+                        
+                        <div class="p-4 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-100 dark:border-slate-800 text-center font-mono text-[10px] space-y-2">
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="p-2 bg-blue-500 text-white rounded">User Requirements</div>
+                                <div class="text-slate-400 flex items-center justify-center font-bold"><i class="fa-solid fa-right-left"></i></div>
+                                <div class="p-2 bg-indigo-500 text-white rounded">Acceptance Testing</div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="p-2 bg-blue-500 text-white rounded">System Design</div>
+                                <div class="text-slate-400 flex items-center justify-center font-bold"><i class="fa-solid fa-right-left"></i></div>
+                                <div class="p-2 bg-indigo-500 text-white rounded">System Testing</div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="p-2 bg-blue-500 text-white rounded">Module Architecture</div>
+                                <div class="text-slate-400 flex items-center justify-center font-bold"><i class="fa-solid fa-right-left"></i></div>
+                                <div class="p-2 bg-indigo-500 text-white rounded">Unit Validation</div>
+                            </div>
+                            <div class="w-full p-2 bg-purple-600 text-white rounded max-w-xs mx-auto font-bold">Coding Implementation</div>
+                        </div>
+                    </div>
+
+                    <div class="p-5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 shadow-sm">
+                        <h4 class="font-bold text-base text-emerald-500 flex items-center gap-2"><i class="fa-solid fa-rotate-right"></i> 3. The Agile Model</h4>
+                        <p class="text-sm mt-1.5 text-slate-600 dark:text-slate-400 leading-relaxed">Breaks system requirements into modular components developed incrementally through short **sprints**. Prioritizes functional software releases and visibility over rigid documentation paperwork. Key subsets include:</p>
+                        <ul class="list-disc pl-6 mt-1.5 text-xs space-y-1 text-slate-500 dark:text-slate-400 font-mono">
+                            <li><strong>Scrum:</strong> Time-boxed development increments managed by collaborative teams.</li>
+                            <li><strong>Extreme Programming (XP):</strong> Focuses on engineering excellence through practices like <strong>Pair Programming</strong>.</li>
+                            <li><strong>Feature Driven Development (FDD):</strong> Processes features iteratively across 5 defined design stages.</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900 shadow-sm">
+                        <h4 class="font-bold text-base text-purple-500 flex items-center gap-2"><i class="fa-solid fa-spinner"></i> 4. The Spiral Model</h4>
+                        <p class="text-sm mt-1.5 text-slate-600 dark:text-slate-400 leading-relaxed">An evolutionary loop architecture built specifically for high-risk, expensive, or highly complex enterprise software systems. It focuses heavily on continuous **Risk Analysis** loops and builds early **Prototypes** to flush out structural issues before core development begins.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="manual-auto" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">8. Manual vs. Automation Testing</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div class="p-5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900">
+                        <h4 class="font-bold text-base flex items-center gap-2 text-amber-500"><i class="fa-solid fa-hand"></i> Manual Methodology</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Executing test scenarios manually line-by-line without script automation to isolate bugs. Requires system and domain knowledge but **no programming skills**. Provides high explanatory flexibility for random user path testing.</p>
+                    </div>
+                    <div class="p-5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900">
+                        <h4 class="font-bold text-base flex items-center gap-2 text-blue-500"><i class="fa-solid fa-robot"></i> Automation Frameworks</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Writing specialized programmatic scripts to run high-speed regression suites. **Demands strong programming language knowledge** (Python, Java) to verify actual vs expected interface responses efficiently.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="boxes" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">9. White Box, Black Box, and Gray Box Testing</h2>
+                <div class="space-y-3 text-sm">
+                    <div class="p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-xl flex gap-4">
+                        <div class="h-10 w-10 flex items-center justify-center border border-blue-500 text-blue-500 font-bold font-mono rounded-lg shrink-0 shadow-sm">W</div>
+                        <div>
+                            <h4 class="font-bold">White Box Testing (Structural Approach)</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Performed by developers to check internal code configurations, logic loops, statements, and boundary safety inside unit blocks before merging updates.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-xl flex gap-4">
+                        <div class="h-10 w-10 flex items-center justify-center bg-slate-800 text-white font-bold font-mono rounded-lg shrink-0 shadow-sm">B</div>
+                        <div>
+                            <h4 class="font-bold">Black Box Testing (Behavioral Approach)</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Performed by QA groups to analyze software behavior directly through input-output mapping based on requirements, without checking the underlying codebase structure.</p>
+                        </div>
+                    </div>
+                    <div class="p-4 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 rounded-xl flex gap-4">
+                        <div class="h-10 w-10 flex items-center justify-center bg-slate-400 text-white font-bold font-mono rounded-lg shrink-0 shadow-sm">G</div>
+                        <div>
+                            <h4 class="font-bold">Gray Box Testing (Hybrid Framework)</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">A hybrid validation strategy where engineers leverage partial knowledge of internal source layouts. For example, web testers tweaking CSS/HTML attributes inside browser developer tools to isolate layout defects in real-time.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="functional" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">10. Functional Testing Tiers</h2>
+                <p class="leading-relaxed">Functional verification scales upward systematically across four progressive software engineering tiers:</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900/40">
+                        <span class="text-xs font-mono text-blue-500 font-bold block uppercase tracking-widest">Tier 1</span>
+                        <h4 class="font-bold mt-0.5">Unit Testing</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Isolating small code components to evaluate functional parameters using dedicated test data sets. Executed entirely by developers.</p>
+                    </div>
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900/40">
+                        <span class="text-xs font-mono text-indigo-500 font-bold block uppercase tracking-widest">Tier 2</span>
+                        <h4 class="font-bold mt-0.5">Integration Testing</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Validating and checking the operational linkages and communication paths binding multiple application components together.</p>
+                    </div>
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900/40">
+                        <span class="text-xs font-mono text-purple-500 font-bold block uppercase tracking-widest">Tier 3</span>
+                        <h4 class="font-bold mt-0.5">System Testing</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Testing a fully integrated software build inside an environment that mirrors live production specs (like QA/Staging structures) to evaluate complete workflows.</p>
+                    </div>
+                    <div class="p-4 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900/40">
+                        <span class="text-xs font-mono text-emerald-500 font-bold block uppercase tracking-widest">Tier 4</span>
+                        <h4 class="font-bold mt-0.5">User Acceptance Testing (UAT)</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">The ultimate gate check executed by clients to certify requirements before launch. Includes **Beta Testing** versions sent out to limited user groups to catch bugs in real-world scenarios.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="smoke-sanity" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">11. Smoke vs. Sanity Protocols</h2>
+                <p class="leading-relaxed">These rapid testing routines prevent testing teams from wasting time on broken builds. While often confused, they serve distinct purposes during release verification cycles:</p>
+
+                <div class="overflow-x-auto border border-slate-200 rounded-xl dark:border-slate-800 bg-white dark:bg-slate-900">
+                    <table class="w-full text-sm text-left border-collapse">
+                        <thead class="bg-slate-100 dark:bg-slate-800 font-semibold text-slate-700 dark:text-slate-300">
+                            <tr>
+                                <th class="p-4 border-b border-slate-200 dark:border-slate-700">Smoke Testing (Build Verification)</th>
+                                <th class="p-4 border-b border-slate-200 dark:border-slate-700">Sanity Testing (Component Verification)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
+                            <tr>
+                                <td class="p-4 align-top">Executed on initial application builds to ensure overall core environment stability.</td>
+                                <td class="p-4 align-top">Executed on minor bug-fix code patches to evaluate targeted sub-module features.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 align-top">Validates **breadth** across the system (verifies if the app loads, logs in, and opens basic menus).</td>
+                                <td class="p-4 align-top">Validates **depth** within specific modules (focuses tightly on the fixed component).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 align-top font-medium text-amber-600">Acts as a gatekeeper: if a smoke test fails, the build is rejected instantly.</td>
+                                <td class="p-4 align-top font-medium text-indigo-600">Confirms if specific code patches fixed the bug without breaking related code.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="blackbox-design" class="scroll-mt-20 space-y-4 mb-14">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">12. Black-Box Test Case Design Techniques</h2>
+                <p class="leading-relaxed">To optimize testing without manually entering millions of inputs, testers use mathematical design techniques to isolate the highest-yield defect targets:</p>
+
+                <div class="space-y-4">
+                    <div class="p-5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900">
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2"><i class="fa-solid fa-arrows-left-right text-blue-500"></i> Boundary Value Analysis (BVA)</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Focuses on input boundaries, where software logic errors occur most frequently. It evaluates values at the exact edges: **Minimum, Just Above Minimum, Just Below Minimum, Maximum, Just Above Maximum, and Just Below Maximum**.</p>
+                        
+                        <div class="mt-4 p-3 bg-slate-50 dark:bg-slate-950 rounded-lg text-center font-mono text-xs">
+                            <span class="text-slate-400">[Invalid Side]</span>
+                            <span class="mx-1 text-red-500 font-bold">Min-1</span>
+                            <span class="text-blue-500 font-bold">| Min | Min+1</span>
+                            <span class="mx-4 text-emerald-500 font-bold">...Valid Range...</span>
+                            <span class="text-blue-500 font-bold">Max-1 | Max |</span>
+                            <span class="ml-1 text-red-500 font-bold">Max+1</span>
+                            <span class="text-slate-400 ml-1">[Invalid Side]</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2 font-serif italic">Example: If a password input accepts lengths from 6 to 12 characters, BVA evaluates input boundaries at 5, 6, 7, 11, 12, and 13.</p>
+                    </div>
+
+                    <div class="p-5 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-slate-900">
+                        <h4 class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2"><i class="fa-solid fa-grip text-indigo-500"></i> Equivalence Class Partitioning (ECP)</h4>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">Groups input sets into equivalent data classes. This assumes all values inside a specific group will behave identically, allowing testers to evaluate just **one representative value** per class to save time.</p>
+                        
+                        <div class="mt-3 grid grid-cols-3 gap-2 text-center text-xs font-mono">
+                            <div class="p-2 border border-red-200 bg-red-50 text-red-700 dark:bg-red-950/20 dark:border-red-900 rounded">Class 1: Below Range (Invalid)</div>
+                            <div class="p-2 border border-emerald-200 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/20 dark:border-emerald-900 rounded">Class 2: In-Range (Valid)</div>
+                            <div class="p-2 border border-red-200 bg-red-50 text-red-700 dark:bg-red-950/20 dark:border-red-900 rounded">Class 3: Above Range (Invalid)</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="non-functional" class="scroll-mt-20 space-y-4 mb-20">
+                <h2 class="text-2xl font-bold border-b border-slate-100 pb-2 dark:border-slate-800 text-blue-600 dark:text-blue-400">13. Non-Functional Performance Metrics</h2>
+                <p class="leading-relaxed">Non-functional performance tiers analyze application runtime behavior, database handling, and server responsiveness under varied load demands:</p>
+                
+                <div class="space-y-4">
+                    <div class="flex gap-4 p-4 border border-slate-100 dark:border-slate-800 rounded-xl bg-white dark:bg-transparent">
+                        <div class="p-3 bg-red-50 text-red-600 dark:bg-red-950/20 dark:text-red-400 h-11 w-11 flex items-center justify-center rounded-xl shrink-0 shadow-sm"><i class="fa-solid fa-volcano"></i></div>
+                        <div>
+                            <h4 class="font-bold text-base">Stress Testing (Crash Boundary Verification)</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Flooding systems with data requests that far exceed standard capacity limits to find the exact threshold where server nodes fail or crash.</p>
+                            <p class="text-[11px] font-mono mt-1 text-slate-400"><span class="text-red-500 font-bold">Example:</span> Target capacity is 20,000 requests. Stress tests flood the application with 35,000+ requests to analyze how elegantly the system handles failure bounds.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 p-4 border border-slate-100 dark:border-slate-800 rounded-xl bg-white dark:bg-transparent">
+                        <div class="p-3 bg-emerald-50 text-emerald-600 dark:bg-emerald-950/20 dark:text-emerald-400 h-11 w-11 flex items-center justify-center rounded-xl shrink-0 shadow-sm"><i class="fa-solid fa-chart-line"></i></div>
+                        <div>
+                            <h4 class="font-bold text-base">Scalability Testing (Infrastructure Elasticity)</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Incrementally increasing and decreasing traffic volumes over planned testing periods to evaluate how dynamically web servers provision computational power.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 p-4 border border-slate-100 dark:border-slate-800 rounded-xl bg-white dark:bg-transparent">
+                        <div class="p-3 bg-indigo-50 text-indigo-600 dark:bg-indigo-950/20 dark:text-indigo-400 h-11 w-11 flex items-center justify-center rounded-xl shrink-0 shadow-sm"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div>
+                            <h4 class="font-bold text-base">Stability Testing (Endurance Assessment)</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">Applying sustained data loads over long, continuous execution windows to monitor for potential memory leaks, buffer issues, or latency degradation.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const sidebar = document.getElementById('sidebar');
+        const themeBtn = document.getElementById('theme-btn');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+
+        // Initialize Theme configuration state
+        if (localStorage.getItem('qa-theme') === 'dark' || (!('qa-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            sunIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            moonIcon.classList.remove('hidden');
+        }
+
+        // Toggle Theme Action listener
+        themeBtn.addEventListener('click', () => {
+            sunIcon.classList.toggle('hidden');
+            moonIcon.classList.toggle('hidden');
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('qa-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('qa-theme', 'dark');
+            }
+        });
+
+        // Mobile Hamburger menu sidebar logic toggle
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sidebar.classList.toggle('-translate-x-full');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        // Manage Link Active Selection Styles
+        function activateLink(element) {
+            const links = document.querySelectorAll('.sidebar-link');
+            links.forEach(l => {
+                l.classList.remove('text-blue-600', 'bg-blue-50', 'dark:text-blue-400', 'dark:bg-blue-900/30', 'font-semibold');
+                l.classList.add('hover:bg-slate-100', 'dark:hover:bg-slate-800');
+            });
+            element.classList.add('text-blue-600', 'bg-blue-50', 'dark:text-blue-400', 'dark:bg-blue-900/30', 'font-semibold');
+            element.classList.remove('hover:bg-slate-100', 'dark:hover:bg-slate-800');
+            sidebar.classList.add('-translate-x-full');
+        }
+    </script>
+</body>
+</html>
